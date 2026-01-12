@@ -1,0 +1,489 @@
+<think>
+Primero, el usuario dice "haz que todo funcione", que significa "make everything work". Esto se refiere al código HTML que proporcioné anteriormente, que es un archivo único con login, dashboard, etc., pero parece incompleto al final.
+
+</think>```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA V ONLINE — TRYHARD PVP SYSTEM</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 2px solid #ff0000;
+            padding: 10px;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hamburger {
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #ff0000;
+        }
+        .title {
+            font-size: 1.2em;
+            color: #ff0000;
+            text-transform: uppercase;
+        }
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background: #111;
+            border-right: 2px solid #ff0000;
+            transition: left 0.3s;
+            z-index: 101;
+            padding: 20px;
+        }
+        .side-menu.open {
+            left: 0;
+        }
+        .side-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+        .side-menu li {
+            margin: 20px 0;
+        }
+        .side-menu a {
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 1em;
+            display: block;
+            padding: 10px;
+            border: 1px solid #333;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        .side-menu a:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 10px #ff0000;
+        }
+        .profile-card {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: #222;
+            border: 1px solid #ff0000;
+            padding: 10px;
+            text-align: center;
+        }
+        .profile-card img {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #ff0000;
+        }
+        .main-content {
+            margin-top: 60px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .panel {
+            display: none;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #ff0000;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 10px 0;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+        .panel.active {
+            display: block;
+        }
+        .panel h2 {
+            color: #ff0000;
+            margin-top: 0;
+            text-transform: uppercase;
+            font-size: 1.2em;
+        }
+        .btn {
+            background: #ff0000;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin: 5px;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        .btn:hover {
+            background: #cc0000;
+            box-shadow: 0 0 10px #ff0000;
+        }
+        .btn.secondary {
+            background: #333;
+            color: #fff;
+        }
+        .btn.secondary:hover {
+            background: #555;
+        }
+        input, select {
+            width: 100%;
+            background: #333;
+            border: 1px solid #ff0000;
+            color: #fff;
+            padding: 10px;
+            margin: 5px 0;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+        }
+        .chat-window {
+            height: 200px;
+            overflow-y: auto;
+            background: #222;
+            padding: 10px;
+            border: 1px solid #333;
+            margin: 10px 0;
+        }
+        .chat-message {
+            margin: 5px 0;
+        }
+        .chat-input {
+            display: flex;
+        }
+        .chat-input input {
+            flex: 1;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 102;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: #000;
+            border: 2px solid #ff0000;
+            padding: 20px;
+            max-width: 400px;
+            text-align: center;
+        }
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-form {
+            background: #111;
+            border: 2px solid #ff0000;
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 0 20px #ff0000;
+        }
+        .form-toggle button {
+            background: #333;
+            color: #fff;
+            border: 1px solid #ff0000;
+            padding: 10px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .form-toggle .active {
+            background: #ff0000;
+            color: #000;
+        }
+        #message {
+            margin-top: 10px;
+            color: #ff0000;
+        }
+        @media (max-width: 768px) {
+            .side-menu {
+                width: 200px;
+            }
+            .panel {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Login/Register -->
+        <div class="login-container" id="login-screen">
+            <div class="login-form">
+                <h1>GTA V ONLINE — TRYHARD PVP</h1>
+                <div class="form-toggle">
+                    <button id="login-btn" class="active">LOGIN</button>
+                    <button id="register-btn">REGISTER</button>
+                </div>
+                <form id="auth-form">
+                    <input type="email" id="email" placeholder="EMAIL" required>
+                    <input type="password" id="password" placeholder="PASSWORD" required>
+                    <input type="text" id="username" placeholder="USERNAME" style="display: none;" required>
+                    <button type="submit" id="submit-btn">LOGIN</button>
+                </form>
+                <div id="message"></div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" style="display: none;">
+            <div class="header">
+                <div class="hamburger" onclick="toggleMenu()">☰</div>
+                <div class="title">TRYHARD PVP SYSTEM</div>
+            </div>
+            
+            <div class="side-menu" id="side-menu">
+                <ul>
+                    <li><a href="#" onclick="showPanel('home')">HOME</a></li>
+                    <li><a href="#" onclick="showPanel('online')">ONLINE HUB</a></li>
+                    <li><a href="#" onclick="showPanel('friends')">FRIENDS</a></li>
+                    <li><a href="#" onclick="showPanel('chat')">CHAT</a></li>
+                    <li><a href="#" onclick="showPanel('pvp')">REQUEST PVP</a></li>
+                    <li><a href="#" onclick="showPanel('rules')">PVP RULESET</a></li>
+                    <li><a href="https://discord.gg/nTFQYtmZAt" target="_blank">JOIN DISCORD</a></li>
+                </ul>
+                <div class="profile-card">
+                    <img id="profile-avatar" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" alt="Avatar">
+                    <div id="profile-info">
+                        <p id="profile-username">USERNAME</p>
+                        <p id="profile-platform">PLATFORM</p>
+                    </div>
+                    <input type="file" id="avatar-upload" accept="image/*" style="margin-top: 10px;">
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div id="home-panel" class="panel active">
+                    <h2>WHAT IS TRYHARD PVP</h2>
+                    <p>A hardcore competitive community for GTA Online PvP. Skill-based matches only.</p>
+                    <h2>HOW PVP REQUESTS WORK</h2>
+                    <p>Send requests to friends. Accept/decline. Use Discord for lobbies.</p>
+                    <h2>WHY THIS SERVER IS DIFFERENT</h2>
+                    <p>Strict rules, no casuals. Pure competition.</p>
+                    <a href="https://discord.gg/nTFQYtmZAt" target="_blank" class="btn">JOIN DISCORD</a>
+                </div>
+                <div id="online-panel" class="panel">
+                    <h2>ONLINE HUB</h2>
+                    <ul>
+                        <li>GhostRiley</li>
+                        <li>TryhardX</li>
+                        <li>PvP_King</li>
+                        <li>Headshot77</li>
+                    </ul>
+                </div>
+                <div id="friends-panel" class="panel">
+                    <h2>FRIENDS</h2>
+                    <input type="text" id="friend-search" placeholder="SEARCH USER">
+                    <button onclick="searchUser()" class="btn">SEARCH</button>
+                    <div id="friend-requests"></div>
+                    <div id="friends-list"></div>
+                </div>
+                <div id="chat-panel" class="panel">
+                    <h2>CHAT</h2>
+                    <div id="chat-friends"></div>
+                    <div id="chat-window"></div>
+                    <div class="chat-input">
+                        <input type="text" id="chat-input" placeholder="MESSAGE">
+                        <button onclick="sendMessage()" class="btn">SEND</button>
+                    </div>
+                </div>
+                <div id="pvp-panel" class="panel">
+                    <h2>REQUEST PVP</h2>
+                    <select id="pvp-friend-select"></select>
+                    <button onclick="sendPvpRequest()" class="btn">SEND REQUEST</button>
+                    <div id="pvp-requests"></div>
+                </div>
+                <div id="rules-panel" class="panel">
+                    <h2>PVP RULESET</h2>
+                    <ul>
+                        <li>FREE AIM</li>
+                        <li>NO EXPLOSIVES</li>
+                        <li>NO BST</li>
+                        <li>BEST OF 3</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let selectedFriend = null;
+
+        // Auth
+        document.getElementById('login-btn').addEventListener('click', () => {
+            document.getElementById('login-btn').classList.add('active');
+            document.getElementById('register-btn').classList.remove('active');
+            document.getElementById('username').style.display = 'none';
+            document.getElementById('submit-btn').textContent = 'LOGIN';
+        });
+
+        document.getElementById('register-btn').addEventListener('click', () => {
+            document.getElementById('register-btn').classList.add('active');
+            document.getElementById('login-btn').classList.remove('active');
+            document.getElementById('username').style.display = 'block';
+            document.getElementById('submit-btn').textContent = 'REGISTER';
+        });
+
+        document.getElementById('auth-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const username = document.getElementById('username').value;
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+
+            if (document.getElementById('register-btn').classList.contains('active')) {
+                if (users.find(u => u.username === username)) {
+                    document.getElementById('message').textContent = 'Username taken.';
+                    return;
+                }
+                users.push({ email, password, username, platform: 'PC', avatar: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' });
+                localStorage.setItem('users', JSON.stringify(users));
+                currentUser = username;
+                localStorage.setItem('currentUser', username);
+                showDashboard();
+            } else {
+                const user = users.find(u => u.email === email && u.password === password);
+                if (user) {
+                    currentUser = user.username;
+                    localStorage.setItem('currentUser', user.username);
+                    showDashboard();
+                } else {
+                    document.getElementById('message').textContent = 'Invalid credentials.';
+                }
+            }
+        });
+
+        function showDashboard() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.username === currentUser);
+            document.getElementById('profile-username').textContent = user.username;
+            document.getElementById('profile-platform').textContent = user.platform;
+            document.getElementById('profile-avatar').src = user.avatar;
+            loadFriends();
+            loadRequests();
+            loadChatFriends();
+            loadPvpFriends();
+        }
+
+        // Avatar upload
+        document.getElementById('avatar-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const users = JSON.parse(localStorage.getItem('users')) || [];
+                    const user = users.find(u => u.username === currentUser);
+                    user.avatar = reader.result;
+                    localStorage.setItem('users', JSON.stringify(users));
+                    document.getElementById('profile-avatar').src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Sidebar
+        function toggleMenu() {
+            document.getElementById('side-menu').classList.toggle('open');
+        }
+
+        function showPanel(panelId) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(panelId + '-panel').classList.add('active');
+            toggleMenu();
+        }
+
+        // Friends
+        function searchUser() {
+            const query = document.getElementById('friend-search').value;
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.username === query && u.username !== currentUser);
+            if (user) {
+                const requests = JSON.parse(localStorage.getItem('friendRequests')) || [];
+                requests.push({ from: currentUser, to: user.username });
+                localStorage.setItem('friendRequests', JSON.stringify(requests));
+                alert('Request sent.');
+            } else {
+                alert('User not found.');
+            }
+        }
+
+        function loadFriends() {
+            const friends = JSON.parse(localStorage.getItem('friends')) || {};
+            const userFriends = friends[currentUser] || [];
+            document.getElementById('friends-list').innerHTML = userFriends.map(f => `<li>${f}</li>`).join('');
+        }
+
+        function loadRequests() {
+            const requests = JSON.parse(localStorage.getItem('friendRequests')) || [];
+            const userRequests = requests.filter(r => r.to === currentUser);
+            document.getElementById('friend-requests').innerHTML = userRequests.map(r => `
+                <li>${r.from} <button onclick="acceptRequest('${r.from}')" class="btn">Accept</button> <button onclick="declineRequest('${r.from}')" class="btn secondary">Decline</button></li>
+            `).join('');
+        }
+
+        function acceptRequest(from) {
+            const friends = JSON.parse(localStorage.getItem('friends')) || {};
+            if (!friends[currentUser]) friends[currentUser] = [];
+            if (!friends[from]) friends[from] = [];
+            friends[currentUser].push(from);
+            friends[from].push(currentUser);
+            localStorage.setItem('friends', JSON.stringify(friends));
+            const requests = JSON.parse(localStorage.getItem('friendRequests')) || [];
+            const updated = requests.filter(r => !(r.from === from && r.to === currentUser));
+            localStorage.setItem('friendRequests', JSON.stringify(updated));
+            loadFriends();
+            loadRequests();
+            loadChatFriends();
+            loadPvpFriends();
+        }
+
+        function declineRequest(from) {
+            const requests = JSON.parse(localStorage.getItem('friendRequests')) || [];
+            const updated = requests.filter(r => !(r.from === from && r.to === currentUser));
+            localStorage.setItem('friendRequests', JSON.stringify(updated));
+            loadRequests();
+        }
+
+        // Chat
+        function loadChatFriends() {
+            const friends = JSON.parse(localStorage.getItem('friends')) || {};
+            const userFriends = friends[currentUser] || [];
+            document.getElementById('chat-friends').innerHTML
